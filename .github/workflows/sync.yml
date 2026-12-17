@@ -36,5 +36,5 @@ jobs:
         run: npm run probe
       - if: inputs.mode != 'probe'
         env:
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON_NEW }}
         run: npm run sync
