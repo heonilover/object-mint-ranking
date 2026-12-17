@@ -1,534 +1,68 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta
-  name="viewport"
-  content="width=device-width,initial-scale=1"
->
-
-<title>tripleS · DD 통합 구매 순위</title>
-
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winter Hope 오브젝트 순위</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #10111a;
-  color: #f8f8ff;
-  font: 15px/1.55 system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-  word-break: keep-all;
-}
-
-main {
-  max-width: 720px;
-  margin: auto;
-  padding: 32px 16px;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-b, button {
-  color: #a8f3dd;
-}
-
-b {
-  letter-spacing: 1px;
-  font-size: 13px;
-}
-
-button {
-  border: 1px solid #43595a;
-  border-radius: 20px;
-  padding: 8px 14px;
-  background: #182529;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .55;
-}
-
-h1 {
-  font-size: clamp(23px, 5vw, 32px);
-  margin: 16px 0 0;
-  letter-spacing: -1px;
-}
-
-p, small, summary, footer {
-  color: #b6b8cd;
-  font-size: 13px;
-  margin: 5px 0;
-}
-
-section {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin: 20px 0 12px;
-}
-
-article, table {
-  background: #1b1d2c;
-  border-radius: 14px;
-}
-
-article {
-  padding: 13px 10px;
-  color: #c6c8de;
-  font-size: 13px;
-}
-
-strong {
-  display: block;
-  font-size: clamp(18px, 4vw, 26px);
-  color: white;
-}
-
-article:first-child {
-  background: #213b3c;
-}
-
-article:first-child strong,
-.in td:first-child {
-  color: #a8f3dd;
-}
-
-summary {
-  cursor: pointer;
-}
-
-details {
-  margin: 10px 0 18px;
-}
-
-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  overflow: hidden;
-  text-align: left;
-}
-
-th, td {
-  padding: 10px 14px;
-  border-bottom: 1px solid #2c2e40;
-}
-
-th {
-  font-size: 12px;
-  color: #adb1cc;
-}
-
-td:first-child {
-  width: 64px;
-  color: #a6a9c2;
-}
-
-td:nth-child(2) {
-  overflow-wrap: anywhere;
-  word-break: break-all;
-}
-
-td:last-child,
-th:last-child {
-  text-align: right;
-  white-space: nowrap;
-  font-weight: bold;
-}
-
-.edge td {
-  background: #253e40;
-  color: #aff9e4;
-}
-
-.tie td {
-  background: #453729;
-  color: #ffdc99;
-}
-
-#info, #msg {
-  color: #ffda9c;
-}
-
-footer {
-  margin: 14px 0;
-}
+*{box-sizing:border-box}body{margin:0;background:#10111a;color:#f8f8ff;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+main{max-width:720px;margin:auto;padding:32px 16px}header,.line{display:flex;justify-content:space-between;align-items:center;gap:8px}
+b,button{color:#a8f3dd}b{letter-spacing:1px;font-size:13px}button{border:1px solid #43595a;border-radius:20px;padding:8px 14px;background:#182529;cursor:pointer}button:disabled{opacity:.55}
+h1{font-size:clamp(23px,5vw,32px);margin:16px 0 0;letter-spacing:-1px}p,small,summary,footer{color:#b6b8cd;font-size:13px;margin:5px 0}section{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 12px}
+article,table{background:#1b1d2c;border-radius:14px}article{padding:13px 10px;color:#c6c8de;font-size:13px}strong{display:block;font-size:clamp(18px,4vw,26px);color:white}article:first-child{background:#213b3c}article:first-child strong,.in td:first-child{color:#a8f3dd}
+summary{cursor:pointer}details{margin:10px 0 18px}table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;text-align:left}th,td{padding:10px 14px;border-bottom:1px solid #2c2e40}th{font-size:12px;color:#adb1cc}td:first-child{width:64px;color:#a6a9c2}td:nth-child(2){overflow-wrap:anywhere;word-break:break-all}td:last-child,th:last-child{text-align:right;white-space:nowrap;font-weight:bold}.edge td{background:#253e40;color:#aff9e4}.tie td{background:#453729;color:#ffdc99}#info,#msg{color:#ffda9c}footer{margin:14px 0}
 </style>
-</head>
-
-<body>
-
-<main>
-
-<header>
-  <b>tripleS　/　OBJEKT</b>
-
-  <button id="refresh" disabled>
-    ↻ 업데이트
-  </button>
-</header>
-
-<h1>
-  통합 구매 순위
-  <b>TOP 70</b>
-</h1>
-
+<main><header><b>tripleS　/　OBJEKT</b><button id="refresh" disabled>↻ 업데이트</button></header>
+<h1>Winter Hope 오브젝트 순위 <b>TOP 70</b></h1>
 <p>DD311 · DD312 · DD313　/　6인 합산</p>
-
 <p>서연 · 채연 · 유연 · 연지 · 하연 · 지연</p>
-
-<section>
-
-  <article>
-    50위 기준
-    <strong id="cut">—</strong>
-  </article>
-
-  <article>
-    구매자
-    <strong id="buyers">—</strong>
-  </article>
-
-  <article>
-    집계 수량
-    <strong id="count">—</strong>
-  </article>
-
-</section>
-
-<p id="info"></p>
-
-<p id="msg"></p>
-
-<p id="time">
-  집계 정보를 불러오는 중…
-</p>
-
-<details>
-  <summary id="summary">
-    수집 현황
-  </summary>
-
-  <div id="detail"></div>
-</details>
-
-<table>
-
-  <thead>
-    <tr>
-      <th>순위</th>
-      <th>닉네임</th>
-      <th>합산 수량</th>
-    </tr>
-  </thead>
-
-  <tbody id="rows"></tbody>
-
-</table>
-
-<footer>
-  objekt.top 최초 수령 지갑 기준 ·
-  동일 수량은 공동 순위로 표시합니다.
-  50번째 구매자의 수량은 참고용이며
-  실제 당첨 여부는 공식 발표를 확인하세요.
-</footer>
-
-</main>
-
+<section><article>50위 기준<strong id="cut">—</strong></article><article>구매자<strong id="buyers">—</strong></article><article>집계 수량<strong id="count">—</strong></article></section>
+<p id="info"></p><p id="msg"></p><p id="time">집계 정보를 불러오는 중…</p>
+<details><summary id="summary">수집 현황</summary><div id="detail"></div></details>
+<table><thead><tr><th>순위</th><th>닉네임</th><th>합산 수량</th></tr></thead><tbody id="rows"></tbody></table>
+<footer>objekt.top 최초 수령 지갑 기준 · 동일 수량은 공동 순위로 표시합니다. 50번째 구매자의 수량은 참고용이며 실제 당첨 여부는 공식 발표를 확인하세요.</footer></main>
 <script type="module">
-
-const $ = id => document.getElementById(id);
-
-const fmt = n => n.toLocaleString('ko-KR');
-
-const time = n =>
-  new Date(n).toLocaleString('ko-KR', {
-    timeZone: 'Asia/Seoul',
-    hour12: false
-  });
-
-function render(d) {
-
-  if (!d) {
-    $('time').textContent =
-      'DD 첫 수집 대기 중';
-
-    return;
-  }
-
-  $('cut').textContent =
-    d.cut
-      ? fmt(d.cut) + '장'
-      : '미형성';
-
-  $('buyers').textContent =
-    fmt(d.buyers) + '명';
-
-  $('count').textContent =
-    fmt(d.count) + '장';
-
-  $('info').textContent =
-    d.tied
-      ? '50위 경계에 ' +
-        d.equal +
-        '명이 ' +
-        d.cut +
-        '장으로 동률입니다.'
-      : '';
-
-  const left = d.collections.reduce(
-    (a, c) => a + c.left,
-    0
-  );
-
-  const ok = d.collections.filter(
-    c => !c.issue
-  ).length;
-
-  $('time').textContent =
-    (
-      d.running
-        ? '수집 중'
-        : left || ok < 18
-          ? '일부 집계'
-          : '집계 완료'
-    ) +
-    ' · ' +
-    time(d.updated) +
-    ' KST';
-
-  $('summary').textContent =
-    '목록 확인 ' +
-    ok +
-    '/18종 · 미수집 ' +
-    fmt(left) +
-    '장 · 상세 보기';
-
-  $('detail').replaceChildren();
-
-  function note(s) {
-    const p = document.createElement('p');
-
-    p.textContent = s;
-
-    $('detail').append(p);
-  }
-
-  note(
-    '목록 조회 시작 ' +
-    time(d.start) +
-    ' KST'
-  );
-
-  for (const m of [
-    '서연',
-    '채연',
-    '유연',
-    '연지',
-    '하연',
-    '지연'
-  ]) {
-    const cols = d.collections.filter(
-      c => c.member === m
-    );
-
-    note(
-      m +
-      '　' +
-      (
-        cols.length
-          ? cols.map(c =>
-              c.number +
-              ' ' +
-              (
-                c.issue ||
-                (
-                  (c.total - c.left) +
-                  '/' +
-                  c.total
-                )
-              )
-            ).join(' · ')
-          : (
-              m === '하연'
-                ? '11:00'
-                : '11:15'
-            ) +
-            ' 공개 후 다음 수집부터 포함'
-      )
-    );
-  }
-
-  $('rows').replaceChildren();
-
-  for (const r of d.rows) {
-
-    const tr = document.createElement('tr');
-
-    tr.className =
-      r.total === d.cut
-        ? (
-            d.tied
-              ? 'tie'
-              : 'edge'
-          )
-        : r.place <= 50
-          ? 'in'
-          : '';
-
-    for (const v of [
-      r.place,
-      r.name,
-      fmt(r.total) + '장'
-    ]) {
-      tr.insertCell().textContent = v;
-    }
-
-    $('rows').append(tr);
-  }
-
-  if (!d.rows.length) {
-    const cell =
-      $('rows').insertRow().insertCell();
-
-    cell.colSpan = 3;
-
-    cell.textContent =
-      '집계된 기록이 없습니다.';
-  }
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ko-KR');
+const time=n=>new Date(n).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false});
+function render(d){
+ if(!d){$('time').textContent='DD 첫 수집 대기 중';return}
+ $('cut').textContent=d.cut?fmt(d.cut)+'장':'미형성';
+ $('buyers').textContent=fmt(d.buyers)+'명';$('count').textContent=fmt(d.count)+'장';
+ $('info').textContent=d.tied?'50위 경계에 '+d.equal+'명이 '+d.cut+'장으로 동률입니다.':'';
+ const left=d.collections.reduce((a,c)=>a+c.left,0),ok=d.collections.filter(c=>!c.issue).length;
+ $('time').textContent=(d.running?'수집 중':left||ok<18?'일부 집계':'집계 완료')+' · '+time(d.updated)+' KST';
+ $('summary').textContent='목록 확인 '+ok+'/18종 · 미수집 '+fmt(left)+'장 · 상세 보기';
+ $('detail').replaceChildren();
+ function note(s){const p=document.createElement('p');p.textContent=s;$('detail').append(p)}
+ note('목록 조회 시작 '+time(d.start)+' KST');
+ for(const m of ['서연','채연','유연','연지','하연','지연']){
+ const cols=d.collections.filter(c=>c.member===m);
+ note(m+'　'+(cols.length?cols.map(c=>c.number+' '+(c.issue||((c.total-c.left)+'/'+c.total))).join(' · '):(m==='하연'?'11:00':'11:15')+' 공개 후 다음 수집부터 포함'));
+ }
+ $('rows').replaceChildren();
+ for(const r of d.rows){
+ const tr=document.createElement('tr');
+ tr.className=r.total===d.cut?(d.tied?'tie':'edge'):r.place<=50?'in':'';
+ for(const v of [r.place,r.name,fmt(r.total)+'장'])tr.insertCell().textContent=v;
+ $('rows').append(tr);
+ }
+ if(!d.rows.length){const cell=$('rows').insertRow().insertCell();cell.colSpan=3;cell.textContent='집계된 기록이 없습니다.'}
 }
-
-// Firebase 실시간 데이터 연결
-
-try {
-
-  const [
-    { initializeApp },
-    {
-      getFirestore,
-      doc,
-      onSnapshot
-    },
-    { firebaseConfig }
-  ] = await Promise.all([
-
-    import(
-      'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'
-    ),
-
-    import(
-      'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js'
-    ),
-
-    import('./config.js')
-
-  ]);
-
-  const app = initializeApp(firebaseConfig);
-
-  const db = getFirestore(app);
-
-  onSnapshot(
-    doc(db, 'public', 'status'),
-
-    s => render(s.data()?.dd311),
-
-    e => {
-      $('time').textContent =
-        '순위 읽기 실패 · ' +
-        e.code;
-    }
-  );
-
-} catch (e) {
-
-  $('time').textContent =
-    'Firebase 연결 실패 · config.js와 네트워크를 확인하세요.';
-
-}
-
-// 수동 업데이트 버튼
-
-const btn = $('refresh');
-
-try {
-
-  const {
-    REFRESH_API_URL: url
-  } = await import('./refresh-config.js');
-
-  if (
-    !url?.startsWith('https://') ||
-    url.includes('YOUR-WORKER')
-  ) {
-    throw Error();
-  }
-
-  btn.disabled = false;
-
-  btn.onclick = async () => {
-
-    btn.disabled = true;
-
-    $('msg').textContent =
-      '수집 요청 중…';
-
-    try {
-
-      const res = await fetch(url, {
-        method: 'POST',
-
-        headers: {
-          'Content-Type': 'application/json'
-        },
-
-        body: '{}',
-
-        signal: AbortSignal.timeout(15000)
-      });
-
-      const data = await res.json();
-
-      $('msg').textContent =
-        data.busy
-          ? '이미 수집 중입니다.'
-          : res.ok && data.ok
-            ? '요청 완료 · 저장되면 자동 반영됩니다.'
-            : data.error ||
-              '수집 요청 실패';
-
-    } catch {
-
-      $('msg').textContent =
-        '요청 상태를 확인할 수 없습니다.';
-
-    }
-
-    setTimeout(() => {
-
-      btn.disabled = false;
-
-      $('msg').textContent = '';
-
-    }, 30000);
-  };
-
-} catch {
-
-  btn.textContent = '수동 갱신 미설정';
-
-}
-
-</script>
-
-</body>
-</html>
+try{
+ const [{initializeApp},{getFirestore,doc,onSnapshot},{firebaseConfig}]=await Promise.all([
+ import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
+ import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js'),import('./config.js')]);
+ onSnapshot(doc(getFirestore(initializeApp(firebaseConfig)),'public','status'),s=>render(s.data()?.dd311),e=>$('time').textContent='순위 읽기 실패 · '+e.code);
+}catch(e){$('time').textContent='Firebase 연결 실패 · config.js와 네트워크를 확인하세요.'}
+const btn=$('refresh');
+try{
+ const {REFRESH_API_URL:url}=await import('./refresh-config.js');
+ if(!url?.startsWith('https://')||url.includes('YOUR-WORKER'))throw Error();
+ btn.disabled=false;
+ btn.onclick=async()=>{
+ btn.disabled=true;$('msg').textContent='수집 요청 중…';
+ try{
+ const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(15000)});
+ const data=await res.json();
+ $('msg').textContent=data.busy?'이미 수집 중입니다.':res.ok&&data.ok?'요청 완료 · 저장되면 자동 반영됩니다.':data.error||'수집 요청 실패';
+ }catch{$('msg').textContent='요청 상태를 확인할 수 없습니다.'}
+ setTimeout(()=>{btn.disabled=false;$('msg').textContent=''},30000);
+ };
+}catch{btn.textContent='수동 갱신 미설정'}
+</script></html>
