@@ -60,10 +60,10 @@ async function publish(running,force=false){
   console.log(new Date(Date.now()).toISOString(),'saved',dd311.count,'new',count,'left',collections.reduce((n,c)=>n+c.left,0));
 }
 for(const s of slots)s.done=s.seen.size;
-let gap=125, pause=0, next=0, cursor=0, successes=0;
+let gap=100, pause=0, next=0, cursor=0, successes=0;
 const inflight=new Set(), retries=[];
 function launch(fn){
-  next=Date.now()+Math.max(fast(Date.now())?125:200,gap);
+  next=Date.now()+gap;
   const p=fn().catch(e=>console.warn(e.message)).finally(()=>inflight.delete(p));
   inflight.add(p);
 }
@@ -75,7 +75,7 @@ function failure(e){
   console.warn(String(e.message).slice(0,160));
 }
 function success(){
-  if(++successes>=60){gap=Math.max(125,Math.ceil(gap*.8));successes=0;}
+  if(++successes>=60){gap=Math.max(100,Math.ceil(gap*.8));successes=0;}
 }
 async function scan(s){
   s.busy=true;
