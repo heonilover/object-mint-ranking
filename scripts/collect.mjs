@@ -253,9 +253,9 @@ const end =
 for (
   let i = 0;
   i < tasks.length && Date.now() < end;
-  i += 400
+  i += 50
 ) {
-  const chunk = tasks.slice(i, i + 400);
+  const chunk = tasks.slice(i, i + 50);
 
   const added = [];
 
