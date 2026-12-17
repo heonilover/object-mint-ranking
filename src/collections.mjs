@@ -1,25 +1,89 @@
-// tripleS Cream02 CC372Z, CC373Z, CC374Z — ten-member first-receiver ranking.
-// Slugs follow objekt.top's season-member-number naming convention.
-// Verify these slugs against the live catalog before treating API results as complete.
 export const MEMBERS = [
-  { member: '혜린', english: 'hyerin', label: 'HyeRin', s: 2 },
-  { member: '지우', english: 'jiwoo', label: 'JiWoo', s: 3 },
-  { member: '수민', english: 'soomin', label: 'SooMin', s: 6 },
-  { member: '유빈', english: 'yubin', label: 'YuBin', s: 8 },
-  { member: '다현', english: 'dahyun', label: 'DaHyun', s: 10 },
-  { member: '니엔', english: 'nien', label: 'Nien', s: 13 },
-  { member: '소현', english: 'sohyun', label: 'SoHyun', s: 14 },
-  { member: '시온', english: 'shion', label: 'ShiOn', s: 20 },
-  { member: '설린', english: 'sullin', label: 'Sullin', s: 22 },
-  { member: '서아', english: 'seoah', label: 'SeoAh', s: 23 },
-];
+  ['서연', 'seoyeon'],
+  ['채연', 'chaeyeon'],
+  ['유연', 'yooyeon'],
+  ['연지', 'yeonji'],
+  ['하연', 'hayeon', '11:00'],
+  ['지연', 'jiyeon', '11:15']
+].map(([member, english, time]) => ({
+  member,
+  english,
+  time: time || '',
+  opens: time
+    ? Date.parse('2026-12-17T' + time + ':00+09:00')
+    : 0
+}));
 
-export const NUMBERS = [372, 373, 374];
-export const COLLECTIONS = MEMBERS.flatMap(({ member, english }) =>
-  NUMBERS.map(number => ({
-    slug: `cream02-${english}-${number}z`,
-    member,
-    number: `CC${number}Z`,
-  }))
+export const NUMBERS = [311, 312, 313];
+
+export const all = MEMBERS.flatMap(
+  ({ member, english, opens }) =>
+    NUMBERS.map(n => ({
+      member,
+      opens,
+      slug: 'divine02-' + english + '-' + n + 'z',
+      number: 'DD' + n
+    }))
 );
-export const BY_SLUG = Object.fromEntries(COLLECTIONS.map(x => [x.slug, x]));
+
+export const active = now =>
+  all.filter(c => c.opens <= now);
+
+export const COLLECTIONS = active(Date.now());
+
+export const BY_SLUG = Object.fromEntries(
+  COLLECTIONS.map(c => [c.slug, c])
+);
+
+export function rank(records) {
+  const totals = new Map();
+
+  for (const { wallet, nickname } of records) {
+    const b = totals.get(wallet) || {
+      wallet,
+      nickname: '',
+      total: 0
+    };
+
+    b.total++;
+
+    if (nickname) b.nickname = nickname;
+
+    totals.set(wallet, b);
+  }
+
+  const list = [...totals.values()].sort(
+    (a, b) =>
+      b.total - a.total ||
+      a.wallet.localeCompare(b.wallet)
+  );
+
+  const cut = list[49]?.total || 0;
+
+  let place = 0;
+
+  const rows = list.slice(0, 70).map(
+    ({ wallet, nickname, total }, i) => {
+      if (!i || total !== list[i - 1].total) {
+        place = i + 1;
+      }
+
+      return {
+        place,
+        total,
+        name: nickname ||
+          wallet.slice(0, 6) + '…' + wallet.slice(-4)
+      };
+    }
+  );
+
+  return {
+    rows,
+    cut,
+    buyers: list.length,
+    tied: !!cut && list[50]?.total === cut,
+    equal: cut
+      ? list.filter(x => x.total === cut).length
+      : 0
+  };
+}
